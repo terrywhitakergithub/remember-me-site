@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index">
+<title>Remember Me privacy</title>
+<style>
+  :root { --bg:#FBF5EE; --ink:#2B201B; --muted:#6B5A50; --rule:#E6D9CC; --accent:#6B2A42; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#17120F; --ink:#F3E9DF; --muted:#BFAEA2; --rule:#3A2E27; --accent:#E7A5BC; } }
+  :root[data-theme="dark"] { --bg:#17120F; --ink:#F3E9DF; --muted:#BFAEA2; --rule:#3A2E27; --accent:#E7A5BC; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font:600 32px/1.2 Georgia, "Times New Roman", serif; margin:0 0 4px; }
+  h2 { font:600 21px/1.3 Georgia, "Times New Roman", serif; margin:32px 0 6px; padding-top:16px; border-top:1px solid var(--rule); }
+  .lede { color:var(--muted); margin:0 0 8px; }
+  ul { padding-left:22px; } li { margin:4px 0; }
+  a { color:var(--accent); }
+  .box { border:1px solid var(--rule); border-radius:12px; padding:12px 16px; margin:16px 0; }
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">Remember Me home</a></p>
+<h1>Remember Me: privacy</h1>
+<p class="lede">Effective 28 December 2026. Remember Me is a family memory companion made by Ground Zero Studios.</p>
+
+<div class="box"><b>In one line:</b> her memories stay on the family’s own phone. The app has no account, no analytics, no ads, and her information is never sold. The only things that ever leave the phone are the ones the family sends on purpose: an encrypted backup to a folder they choose, and a printed book they order.</div>
+
+<h2>What stays on the phone</h2>
+<ul>
+  <li>Everything the family puts in: memories, photos, people and places, songs, her own recordings, carers’ taps and notes, and her consent.</li>
+  <li>It is kept in the app’s private storage, encrypted (AES-256-GCM) under a key made inside the Android Keystore (on most phones, part of the phone’s secure hardware). The key never leaves the phone. The family can also set a passphrase, which encrypts it a second time.</li>
+  <li>The Android app connects to the internet only when the family orders a printed book, and then only to send that order (below). It never sends anything else, and nothing by itself. (One planned exception, not in this version: if a later version offers “Check for new rules” and the keeper switches it on, the app downloads our public rules file from one fixed address. That request carries nothing about the family, and nothing is uploaded.)</li>
+  <li>Her files are left out of Android’s own backup and device-to-device copy. The family’s encrypted backup (below) is the way to keep a copy.</li>
+</ul>
+
+<h2>The microphone</h2>
+<p>The app uses the microphone only when someone in the family taps to use it, and only after Android asks you for permission: to record her own voice (after her consent), her consent itself, a family voice note on a memory or a photo, or to speak into a field instead of typing. While it records, the screen says “Recording…”; it stops when you tap again or leave the app.</p>
+<ul>
+  <li><b>Recordings are kept encrypted on the phone,</b> with the rest of her capsule (AES-256-GCM under the Android Keystore key, and under the family passphrase too if one is set). Her history holds only each recording’s fingerprint (SHA-256), and the app checks it before a recording plays: one that doesn’t match is reported and never played.</li>
+  <li><b>Recordings go into the family’s encrypted backup</b> (below), encrypted on the phone with the family passphrase, and come back with it when it is restored.</li>
+  <li><b>Speaking instead of typing runs on the phone only.</b> It uses the phone’s own on-device speech recognition (Android 12 and later, on phones that have it): her words are turned into text on the phone and are never sent anywhere. Where the phone can’t do this on the device, the app doesn’t offer it, rather than use an online service.</li>
+  <li>The app never clones or imitates her voice.</li>
+</ul>
+
+<h2>Automatic backup (only if you turn it on)</h2>
+<ul>
+  <li>The family chooses a folder once, for example in their own Google Drive, through Android’s own folder picker.</li>
+  <li>After changes, the app writes one file there, <code>remember-me-backup.rmcapsule</code>. It is encrypted on the phone with the family passphrase before it is written, so the folder’s provider only ever holds unreadable ciphertext. We never see it, and we can’t open it.</li>
+  <li>The provider you choose (for example Google) stores that file under its own terms. You can turn automatic backup off, and delete the file, at any time.</li>
+</ul>
+
+<h2>Ordering a printed book</h2>
+<p><b>In this version, ordering from the app is not switched on yet,</b> so the app does not connect to the internet at all. The rest of this section describes what will happen once ordering opens; this page will be updated with a new date when it does.</p>
+<p>If you order the keepsake book, the app shows you exactly what is sent before you pay:</p>
+<ul>
+  <li><b>Sent:</b> the pages you chose and the cover, as two PDF files, and the name, address, phone and email you type for the delivery.</li>
+  <li><b>Never sent:</b> any memory not in the book, her recordings, the carers’ taps and notes, anyone not printed in the book, your passphrase or your backups.</li>
+  <li>Our small order service passes the files and the address to <b>Lulu</b>, who print and post the book. Payment is taken by <b>Stripe</b>: your card details go to Stripe, never to us.</li>
+  <li>The order service deletes the address once the printer has it, and deletes the PDFs once the printer holds its own copy, or after 7 days at the latest. An unpaid order’s address is deleted after 7 days. Its records hold an order number and the order’s progress only.</li>
+  <li>Lulu and Stripe handle what they receive under their own privacy policies.</li>
+</ul>
+
+<h2>The camera and her photos</h2>
+<ul>
+  <li>Every place that adds a photo offers both: take one now with the phone’s camera, or choose one already taken. Taking one opens the phone’s own camera app, so Remember Me asks for no camera permission; choosing one uses Android’s own photo picker, which needs no permission either.</li>
+  <li>The photo is read on the phone (its own date and which way up it is), made a sensible size and kept in her encrypted capsule. The camera’s temporary copy is deleted the next time the app starts.</li>
+</ul>
+
+<h2>Bringing things in, reading writing, and what the app learns</h2>
+<ul>
+  <li>Files the family brings in (photos, letters, documents, emails, recordings, videos) are read on the phone. Pictures are made a sensible size there; the app keeps a fingerprint of the original and of what it stores.</li>
+  <li>“Read the writing?” runs on the phone only, with a reader built into the app (Tesseract), and no internet. What it reads is only a suggestion: nothing is kept until a person in the family checks it and says it is right, and both what the phone read and the checked words are kept. The app never describes what is in a photo and never recognises faces.</li>
+  <li>The app learns only from the family’s own corrections, and only on the phone. Shared improvements come from us as a signed rules file inside app updates, checked against our signature before it is used.</li>
+  <li><b>The app never uploads family data to improve the shared rules.</b> No memories, photos, words, corrections or recordings are ever sent to us for that, or for anything else.</li>
+  <li>“Send feedback” is never automatic. It makes a short report of counts only (no memories, names, words or pictures), shows the keeper every word of it, and the keeper shares it themselves by email or message, or doesn’t.</li>
+</ul>
+
+<h2>The seal</h2>
+<p>The app keeps her history as a chain of fingerprints, so the family can see whether anything was changed after it was sealed. The seal is made and checked on the phone, with the phone’s own date; no outside service is involved in this version. A seal shows changes. It does not check whether a memory happened as it was told: every memory is the family’s own account, shown with who told it.</p>
+<h2>What we never do</h2>
+<ul>
+  <li>No analytics, no tracking, no ads, no advertising identifiers.</li>
+  <li>Her information is never sold, rented or shared for marketing.</li>
+  <li>The app never makes up a memory: every answer shows where it came from.</li>
+</ul>
+
+<h2>Her consent and the family’s control</h2>
+<ul>
+  <li>Her consent comes first, recorded in her own voice, typed with a witness, or decided on her behalf with the legal basis recorded (for example a lasting power of attorney).</li>
+  <li>The keeper decides who joins her circle, with roles and PINs.</li>
+  <li>Erasing her capsule in the app, or uninstalling the app, removes it from the phone. A backup file you made stays in your folder until you delete it.</li>
+</ul>
+
+<h2>Not a medical device</h2>
+<p>Remember Me is not a medical device: it does not diagnose, treat or prevent any condition. It is a family memory companion.</p>
+
+<h2>Children</h2>
+<p>The app is for adults caring for a family member. It is not directed at children.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the new version is posted here with a new effective date.</p>
+<p>Contact: an email address will be added here before the app is released.</p>
+</main>
+</body>
+</html>
